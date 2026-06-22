@@ -1,0 +1,314 @@
+/* ─────────────────────────────────────────────────────────
+   Ejercicio 3 — Buscador de Usuarios
+   Estilos globales, variables de tema, grid de tarjetas
+   ───────────────────────────────────────────────────────── */
+
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+/* ── Variables de tema: OSCURO (por defecto) ─────────────── */
+[data-theme="dark"] {
+  --bg:         #0f0f13;
+  --surface:    #16141f;
+  --surface2:   #1e1b2b;
+  --border:     #2a2640;
+  --border2:    #3d3560;
+  --text:       #e8e6f0;
+  --text2:      #9490b8;
+  --text3:      #5a5475;
+  --accent:     #7060d0;
+  --accent-dim: #3d2e7c;
+  --green:      #3dbd78;
+  --green-bg:   #0d2918;
+  --teal-color: #4ecba3;
+  --teal-bg:    #0f2e26;
+  --coral-color:#e8845a;
+  --coral-bg:   #2e1810;
+  --mark-bg:    #3d2e7c;
+  --mark-color: #c8c0ff;
+}
+
+/* ── Variables de tema: CLARO ────────────────────────────── */
+[data-theme="light"] {
+  --bg:         #f2f1f8;
+  --surface:    #ffffff;
+  --surface2:   #eeecf8;
+  --border:     #dddaf0;
+  --border2:    #b8b0e0;
+  --text:       #1a1730;
+  --text2:      #5a5478;
+  --text3:      #a09ab8;
+  --accent:     #5a46b8;
+  --accent-dim: #ede9ff;
+  --green:      #1a7a48;
+  --green-bg:   #d4f0e2;
+  --teal-color: #0d6b54;
+  --teal-bg:    #cff0e6;
+  --coral-color:#a0420e;
+  --coral-bg:   #fde8d8;
+  --mark-bg:    #ddd8ff;
+  --mark-color: #3d2e7c;
+}
+
+/* ── Base ────────────────────────────────────────────────── */
+body {
+  font-family: 'Inter', sans-serif;
+  background: var(--bg);
+  color: var(--text);
+  min-height: 100vh;
+  padding: 1.5rem 1rem; /* padding reducido: menos espacio muerto en los costados */
+  transition: background 0.3s, color 0.3s;
+}
+
+/* Contenedor principal centrado */
+.page { max-width: 100%; margin: 0 auto; } /* sin limite fijo: usa todo el espacio disponible */
+
+/* ── Header ──────────────────────────────────────────────── */
+header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  margin-bottom: 2rem;
+}
+
+.eyebrow {
+  font-size: 11px;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--accent);
+  margin-bottom: 6px;
+}
+
+h1 { font-size: 1.75rem; font-weight: 600; line-height: 1.2; }
+
+/* ── Botón de cambiar tema (sol/luna) ────────────────────── */
+.theme-toggle {
+  width: 40px; height: 40px;
+  border-radius: 10px;
+  border: 1px solid var(--border);
+  background: var(--surface);
+  color: var(--text2);
+  cursor: pointer;
+  display: flex; align-items: center; justify-content: center;
+  transition: all 0.2s;
+  flex-shrink: 0;
+}
+.theme-toggle:hover { border-color: var(--border2); color: var(--text); }
+
+/* Muestra el sol en modo oscuro, la luna en modo claro */
+[data-theme="dark"]  .icon-sun  { display: flex; }
+[data-theme="dark"]  .icon-moon { display: none; }
+[data-theme="light"] .icon-sun  { display: none; }
+[data-theme="light"] .icon-moon { display: flex; }
+
+/* ── Barra de búsqueda ───────────────────────────────────── */
+.search-bar { margin-bottom: 1.75rem; }
+
+.search-wrap {
+  position: relative;
+  display: flex;
+  align-items: center;
+}
+
+/* Icono lupa dentro del input */
+.search-icon {
+  position: absolute;
+  left: 14px;
+  color: var(--text3);
+  pointer-events: none;
+}
+
+#searchInput {
+  width: 100%;
+  padding: 12px 42px;
+  border-radius: 12px;
+  border: 1px solid var(--border);
+  background: var(--surface);
+  color: var(--text);
+  font-size: 15px;
+  font-family: 'Inter', sans-serif;
+  outline: none;
+  transition: border-color 0.2s, background 0.3s;
+}
+
+#searchInput::placeholder { color: var(--text3); }
+#searchInput:focus { border-color: var(--accent); }
+
+/* Botón X para limpiar la búsqueda */
+.clear-btn {
+  position: absolute;
+  right: 12px;
+  width: 24px; height: 24px;
+  border-radius: 6px;
+  border: none;
+  background: var(--surface2);
+  color: var(--text3);
+  cursor: pointer;
+  display: flex; align-items: center; justify-content: center;
+  transition: all 0.15s;
+}
+.clear-btn:hover { color: var(--text); background: var(--border); }
+
+/* Texto de meta: "X de Y usuarios" */
+.search-meta {
+  font-size: 12px;
+  color: var(--text3);
+  margin-top: 8px;
+  min-height: 16px;
+}
+
+/* ── Grid de tarjetas ────────────────────────────────────── */
+/* auto-fill: llena automáticamente columnas de mínimo 260px */
+.grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+  gap: 14px;
+}
+
+/* Responsive: en móviles muy pequeños, 1 columna */
+@media (max-width: 480px) {
+  .grid { grid-template-columns: 1fr; }
+  body { padding: 1.25rem 1rem; }
+  h1 { font-size: 1.4rem; }
+}
+
+/* ── Tarjeta de usuario ──────────────────────────────────── */
+.card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  padding: 1.25rem;
+  transition: border-color 0.2s, transform 0.2s, background 0.3s;
+  animation: fadeUp 0.25s ease both;
+}
+
+/* Efecto hover: sube ligeramente */
+.card:hover { border-color: var(--border2); transform: translateY(-2px); }
+
+@keyframes fadeUp {
+  from { opacity: 0; transform: translateY(8px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+/* Sección superior: avatar + nombre */
+.card-top {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 14px;
+}
+
+/* Avatar con iniciales del usuario */
+.avatar {
+  width: 44px; height: 44px;
+  border-radius: 50%;
+  display: flex; align-items: center; justify-content: center;
+  font-weight: 600; font-size: 15px;
+  flex-shrink: 0;
+}
+
+/* Variantes de color para los avatares */
+.avatar.purple { background: var(--accent-dim); color: var(--accent); }
+.avatar.teal   { background: var(--teal-bg);   color: var(--teal-color); }
+.avatar.coral  { background: var(--coral-bg);  color: var(--coral-color); }
+.avatar.green  { background: var(--green-bg);  color: var(--green); }
+
+.card-name {
+  font-size: 15px;
+  font-weight: 500;
+  color: var(--text);
+  margin-bottom: 2px;
+}
+
+.card-username {
+  font-size: 12px;
+  color: var(--text3);
+}
+
+/* Línea separadora */
+hr.divider {
+  border: none;
+  border-top: 1px solid var(--border);
+  margin-bottom: 12px;
+}
+
+/* Filas de datos: email, ciudad, teléfono */
+.card-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 13px;
+  color: var(--text2);
+  margin-bottom: 6px;
+}
+
+.card-row:last-child { margin-bottom: 0; }
+.card-row svg { opacity: 0.5; flex-shrink: 0; }
+
+/* Resaltado de texto coincidente en la búsqueda */
+mark {
+  background: var(--mark-bg);
+  color: var(--mark-color);
+  border-radius: 3px;
+  padding: 0 2px;
+  font-weight: 600;
+}
+
+/* ── Skeleton (placeholders de carga) ────────────────────── */
+.skeleton {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  padding: 1.25rem;
+}
+
+/* Línea skeleton con animación pulsante */
+.sk-line {
+  border-radius: 6px;
+  background: var(--surface2);
+  animation: pulse 1.4s ease infinite;
+}
+
+@keyframes pulse {
+  0%, 100% { opacity: 1; }
+  50%       { opacity: 0.4; }
+}
+
+/* ── Estado vacío (sin resultados) ───────────────────────── */
+.empty {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  padding: 4rem 1rem;
+  color: var(--text3);
+  font-size: 14px;
+  text-align: center;
+}
+
+/* ── Botón "volver arriba" ───────────────────────────────── */
+.scroll-top-btn {
+  position: fixed;
+  bottom: 1.5rem;
+  left: 1.5rem;              /* izquierda para no interferir con otros elementos */
+  width: 42px; height: 42px;
+  border-radius: 12px;
+  border: 1px solid var(--border2);
+  background: var(--surface);
+  color: var(--text2);
+  cursor: pointer;
+  display: flex; align-items: center; justify-content: center;
+  /* Oculto por defecto; visible con la clase .visible */
+  opacity: 0;
+  pointer-events: none;
+  transform: translateY(8px);
+  transition: opacity 0.25s, transform 0.25s, border-color 0.2s, color 0.2s;
+  z-index: 99;
+}
+.scroll-top-btn.visible {
+  opacity: 1;
+  pointer-events: auto;
+  transform: translateY(0);
+}
+.scroll-top-btn:hover { border-color: var(--accent); color: var(--accent); }
+.scroll-top-btn svg { pointer-events: none; }

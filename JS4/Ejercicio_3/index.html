@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<!-- Ejercicio 3: Buscador de usuarios con cards y filtro en tiempo real -->
+<html lang="es" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <!-- Viewport para que sea responsive en móviles -->
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Buscador de Usuarios</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+  <!-- Contenedor principal centrado -->
+  <div class="page">
+
+    <!-- Header: título + botón de tema -->
+    <header>
+      <div>
+        <h1>Buscador de usuarios</h1>
+      </div>
+      <!-- Botón de alternancia de tema: muestra sol en oscuro, luna en claro -->
+      <button class="theme-toggle" onclick="toggleTheme()" aria-label="Cambiar tema">
+        <span class="icon-sun">
+          <svg width="17" height="17" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><circle cx="12" cy="12" r="5"/><path d="M12 1v2M12 21v2M4.22 4.22l1.42 1.42M18.36 18.36l1.42 1.42M1 12h2M21 12h2M4.22 19.78l1.42-1.42M18.36 5.64l1.42-1.42"/></svg>
+        </span>
+        <span class="icon-moon">
+          <svg width="17" height="17" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+        </span>
+      </button>
+    </header>
+
+    <!-- Barra de búsqueda con input, ícono lupa y botón limpiar -->
+    <div class="search-bar">
+      <div class="search-wrap">
+        <svg class="search-icon" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/></svg>
+        <input
+          type="text"
+          id="searchInput"
+          placeholder="Buscar por nombre..."
+          oninput="filtrar()"
+          autocomplete="off"
+        />
+        <!-- Botón X: visible solo cuando hay texto en el input -->
+        <button class="clear-btn" id="clearBtn" onclick="limpiarBusqueda()" style="display:none" aria-label="Limpiar">
+          <svg width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path d="M18 6 6 18M6 6l12 12"/></svg>
+        </button>
+      </div>
+      <!-- Muestra "X de Y usuarios coinciden con..." -->
+      <div class="search-meta" id="searchMeta"></div>
+    </div>
+
+    <!-- Grid donde se renderizan las tarjetas de usuario -->
+    <div id="grid" class="grid"></div>
+
+    <!-- Estado vacío: se muestra cuando la búsqueda no tiene resultados -->
+    <div class="empty" id="empty" style="display:none">
+      <svg width="40" height="40" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24" opacity="0.3"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/></svg>
+      <p>Sin resultados para "<span id="emptyTerm"></span>"</p>
+    </div>
+
+  </div>
+
+  <!-- Botón para volver al inicio de la página (aparece al hacer scroll) -->
+  <button class="scroll-top-btn" id="scrollTopBtn" onclick="scrollToTop()" aria-label="Volver arriba">
+    <svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+      <path d="M18 15l-6-6-6 6"/>
+    </svg>
+  </button>
+
+  <script src="https://cdn.jsdelivr.net/npm/axios/dist/axios.min.js"></script>
+  <script src="main.js"></script>
+</body>
+</html>

@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<!-- Ejercicio 4: Gestión de alumnos con API REST (Node.js + Express) -->
+<html lang="es" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <!-- Viewport para que sea responsive en móviles -->
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Alumnos API</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+<!-- Contenedor principal centrado -->
+<div class="page">
+
+  <!-- Header: título, endpoint activo y botón de tema -->
+  <header>
+    <div>
+      <p class="eyebrow">Ejercicio 4 — Node.js + Express</p>
+      <h1>Gestión de alumnos</h1>
+      <!-- Pastilla que muestra el endpoint GET activo -->
+      <span class="api-pill">
+        <span class="dot"></span>GET /api/alumnos
+      </span>
+    </div>
+    <!-- Botón de alternancia de tema: muestra sol en oscuro, luna en claro -->
+    <button class="theme-toggle" onclick="toggleTheme()" aria-label="Cambiar tema">
+      <span class="icon-sun"><svg width="17" height="17" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><circle cx="12" cy="12" r="5"/><path d="M12 1v2M12 21v2M4.22 4.22l1.42 1.42M18.36 18.36l1.42 1.42M1 12h2M21 12h2M4.22 19.78l1.42-1.42M18.36 5.64l1.42-1.42"/></svg></span>
+      <span class="icon-moon"><svg width="17" height="17" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg></span>
+    </button>
+  </header>
+
+  <!-- Formulario para agregar un nuevo alumno -->
+  <div class="card form-card">
+    <div class="card-head">
+      <svg width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M19 8v6M22 11h-6"/></svg>
+      Agregar alumno
+    </div>
+    <!-- Grid de campos: nombre, email, curso, nota -->
+    <div class="form-row">
+      <div class="field">
+        <label>Nombre</label>
+        <input type="text" id="fNombre" placeholder="Ej: Valentina López" />
+      </div>
+      <div class="field">
+        <label>Email</label>
+        <input type="email" id="fEmail" placeholder="Ej: vale@email.com" />
+      </div>
+      <div class="field">
+        <label>Curso</label>
+        <input type="text" id="fCurso" placeholder="Ej: JavaScript" />
+      </div>
+      <div class="field field-sm">
+        <label>Nota</label>
+        <input type="number" id="fNota" placeholder="0-10" min="0" max="10" />
+      </div>
+    </div>
+    <!-- Pie del formulario: error de validación + botón de envío -->
+    <div class="form-footer">
+      <span class="form-error" id="formError"></span>
+      <button class="btn primary" id="addBtn" onclick="agregarAlumno()">
+        <svg width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg>
+        <span class="btn-label">Agregar</span>
+        <!-- Spinner visible solo mientras se procesa la petición -->
+        <div class="spinner"></div>
+      </button>
+    </div>
+  </div>
+
+  <!-- Barra de búsqueda + contador de alumnos -->
+  <div class="search-bar">
+    <div class="search-wrap">
+      <svg class="search-icon" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/></svg>
+      <input type="text" id="searchInput" placeholder="Buscar por nombre o curso..." oninput="filtrar()" autocomplete="off" />
+      <!-- Botón X: visible solo cuando hay texto en el input -->
+      <button class="clear-btn" id="clearBtn" onclick="limpiarBusqueda()" style="display:none">
+        <svg width="13" height="13" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path d="M18 6 6 18M6 6l12 12"/></svg>
+      </button>
+    </div>
+    <!-- Muestra "X alumnos" o "X de Y alumnos" cuando hay filtro -->
+    <span class="meta" id="meta"></span>
+  </div>
+
+  <!-- Tabla de alumnos (scroll horizontal en móvil) -->
+  <div class="table-wrap">
+    <table id="tabla">
+      <thead>
+        <tr>
+          <th>ID</th>
+          <th>Nombre</th>
+          <th>Email</th>
+          <th>Curso</th>
+          <th>Nota</th>
+          <th></th><!-- Columna de acciones (eliminar) -->
+        </tr>
+      </thead>
+      <tbody id="tbody"></tbody>
+    </table>
+  </div>
+
+  <!-- Estado vacío: sin alumnos o sin resultados de búsqueda -->
+  <div class="empty" id="empty" style="display:none">
+    <svg width="36" height="36" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24" opacity="0.3"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+    <p id="emptyMsg">Sin resultados</p>
+  </div>
+
+</div>
+
+<div class="toast" id="toast"></div>
+
+<!-- Botón para volver al inicio de la página (aparece al hacer scroll) -->
+<button class="scroll-top-btn" id="scrollTopBtn" onclick="scrollToTop()" aria-label="Volver arriba">
+  <svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+    <path d="M18 15l-6-6-6 6"/>
+  </svg>
+</button>
+
+<script src="https://cdn.jsdelivr.net/npm/axios/dist/axios.min.js"></script>
+<script src="main.js"></script>
+</body>
+</html>

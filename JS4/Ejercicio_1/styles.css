@@ -1,0 +1,389 @@
+/* ─────────────────────────────────────────
+   Reset básico
+───────────────────────────────────────── */
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+/* ─────────────────────────────────────────
+   Tokens de color — Modo oscuro (default)
+───────────────────────────────────────── */
+:root {
+  --bg:        #0f0f13;
+  --bg-card:   #16141f;
+  --bg-input:  #1a1825;
+  --border:    #221f30;
+  --border-2:  #2a2640;
+  --border-3:  #2e2a45;
+  --text:      #e8e6f0;
+  --text-h1:   #f0eeff;
+  --text-muted:#7a7490;
+  --text-dim:  #5a5475;
+  --text-card: #8c87ad;
+  --accent:    #6c63a8;
+  --btn-bg:    #3d2e7c;
+  --btn-border:#5a46b8;
+  --btn-text:  #e0d9ff;
+}
+
+/* ─────────────────────────────────────────
+   Tokens de color — Modo claro
+   Se activan agregando la clase .light al body
+───────────────────────────────────────── */
+body.light {
+  --bg:        #f4f3fa;
+  --bg-card:   #ffffff;
+  --bg-input:  #eceaf6;
+  --border:    #dbd8ef;
+  --border-2:  #ccc9e8;
+  --border-3:  #c5c0e0;
+  --text:      #1e1a30;
+  --text-h1:   #1a1628;
+  --text-muted:#7a7490;
+  --text-dim:  #9990b8;
+  --text-card: #5a5475;
+  --accent:    #6c63a8;
+  --btn-bg:    #3d2e7c;
+  --btn-border:#5a46b8;
+  --btn-text:  #f0eeff;
+}
+
+/* ─────────────────────────────────────────
+   Base del documento
+───────────────────────────────────────── */
+body {
+  font-family: 'Inter', sans-serif;
+  background: var(--bg);
+  color: var(--text);
+  min-height: 100vh;
+  padding: 3rem 2rem;
+  transition: background 0.3s, color 0.3s;
+}
+
+/* ─────────────────────────────────────────
+   Header
+───────────────────────────────────────── */
+header {
+  margin: 0 0 2.5rem;
+}
+
+/* Fila superior: título + botón de tema */
+.header-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 10px;
+}
+
+/* Botón toggle dark/light */
+#themeToggle {
+  background: var(--bg-input);
+  border: 1px solid var(--border-2);
+  color: var(--text);
+  width: 38px;
+  height: 38px;
+  border-radius: 10px;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: background 0.2s, border-color 0.2s;
+  flex-shrink: 0;
+}
+#themeToggle:hover { background: var(--border); border-color: var(--accent); }
+
+/* Muestra luna en modo oscuro, sol en modo claro */
+body:not(.light) .icon-sun  { display: none; }
+body.light        .icon-moon { display: none; }
+
+/* Título principal */
+h1 {
+  font-size: 2rem;
+  font-weight: 600;
+  color: var(--text-h1);
+  line-height: 1.2;
+}
+
+/* Etiqueta con la URL de la API */
+.api-url {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 12px;
+  color: var(--accent);
+  background: var(--bg-input);
+  border: 1px solid var(--border-2);
+  border-radius: 6px;
+  padding: 4px 10px;
+  font-family: monospace;
+}
+
+/* Punto verde que indica conexión activa */
+.dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: #4caf7d;
+  display: inline-block;
+}
+
+/* ─────────────────────────────────────────
+   Controles (botones fetch / axios)
+   Centrados y con tamaño prominente
+───────────────────────────────────────── */
+.controls {
+  margin: 0 0 2rem;
+  display: flex;
+  justify-content: center; /* centrado horizontal */
+  gap: 14px;
+  flex-wrap: wrap;         /* bajan a la siguiente línea en pantallas chicas */
+}
+
+/* Botón base */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  padding: 14px 36px;      /* más grande que antes */
+  border-radius: 12px;
+  border: 1px solid var(--border-3);
+  background: var(--bg-input);
+  color: var(--text);
+  font-size: 16px;         /* texto más grande */
+  font-family: 'Inter', sans-serif;
+  font-weight: 500;
+  cursor: pointer;
+  transition: all 0.2s;
+  min-width: 140px;        /* ancho mínimo para consistencia */
+  justify-content: center;
+}
+
+.btn:hover { background: var(--border); border-color: var(--accent); color: var(--text-h1); }
+.btn:active { transform: scale(0.97); }
+.btn:disabled { opacity: 0.4; cursor: not-allowed; transform: none; }
+
+/* Botón primario (fetch) */
+.btn.primary {
+  background: var(--btn-bg);
+  border-color: var(--btn-border);
+  color: var(--btn-text);
+}
+.btn.primary:hover { background: #4a388f; border-color: #7060d0; }
+
+/* ─────────────────────────────────────────
+   Estado / mensaje de carga
+───────────────────────────────────────── */
+#status {
+  margin: 0 0 1.5rem;
+  font-size: 13px;
+  color: var(--text-muted);
+  min-height: 18px;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+/* ─────────────────────────────────────────
+   Grid de tarjetas
+   auto-fill permite que se adapte a cualquier ancho
+───────────────────────────────────────── */
+.grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+  gap: 14px;
+}
+
+/* ─────────────────────────────────────────
+   Tarjeta de usuario
+───────────────────────────────────────── */
+.card {
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  padding: 1.25rem;
+  transition: border-color 0.2s, transform 0.2s, background 0.3s;
+  animation: fadeUp 0.3s ease both;
+}
+
+.card:hover {
+  border-color: var(--accent);
+  transform: translateY(-2px);
+}
+
+/* Animación de entrada desde abajo */
+@keyframes fadeUp {
+  from { opacity: 0; transform: translateY(10px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+/* Fila superior de la tarjeta: avatar + nombre */
+.card-top {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 14px;
+}
+
+/* Avatar circular con iniciales */
+.avatar {
+  width: 42px;
+  height: 42px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: 600;
+  font-size: 14px;
+  flex-shrink: 0;
+}
+
+/* Variantes de color del avatar */
+.avatar.purple { background: #2d2358; color: #a89fe8; }
+.avatar.teal   { background: #0f2e26; color: #4ecba3; }
+.avatar.coral  { background: #2e1810; color: #e8845a; }
+
+.card-name {
+  font-size: 15px;
+  font-weight: 500;
+  color: var(--text-h1);
+  margin-bottom: 2px;
+}
+
+.card-username {
+  font-size: 12px;
+  color: var(--text-dim);
+}
+
+/* Separador horizontal dentro de la tarjeta */
+.card-divider {
+  border: none;
+  border-top: 1px solid var(--border);
+  margin-bottom: 12px;
+}
+
+/* Email con ícono */
+.card-email {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 13px;
+  color: var(--text-card);
+}
+.card-email svg { flex-shrink: 0; opacity: 0.6; }
+
+/* Badge que indica el método de carga (fetch / axios) */
+.badge {
+  display: inline-block;
+  font-size: 10px;
+  padding: 2px 8px;
+  border-radius: 5px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  margin-bottom: 12px;
+}
+.badge.fetch { background: #0d2240; color: #4a90d9; border: 1px solid #1a3a60; }
+.badge.axios { background: #0d2918; color: #3dbd78; border: 1px solid #1a4028; }
+
+/* ─────────────────────────────────────────
+   Spinner de carga
+───────────────────────────────────────── */
+.spinner {
+  width: 14px;
+  height: 14px;
+  border: 2px solid #3d3560;
+  border-top-color: #7060d0;
+  border-radius: 50%;
+  animation: spin 0.7s linear infinite;
+  display: none;
+}
+.spinner.active { display: inline-block; }
+
+@keyframes spin { to { transform: rotate(360deg); } }
+
+/* ─────────────────────────────────────────
+   Botón scroll-to-top (fijo, esquina inferior derecha)
+───────────────────────────────────────── */
+#scrollTop {
+  position: fixed;
+  bottom: 2rem;
+  right: 2rem;
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  background: #3d2e7c;
+  border: 1px solid #5a46b8;
+  color: #e0d9ff;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  opacity: 0;
+  pointer-events: none;
+  transform: translateY(10px);
+  transition: opacity 0.3s, transform 0.3s, background 0.2s;
+  z-index: 999;
+}
+
+/* Visible cuando el usuario hace scroll */
+#scrollTop.visible {
+  opacity: 1;
+  pointer-events: auto;
+  transform: translateY(0);
+}
+
+#scrollTop:hover  { background: #4a388f; border-color: #7060d0; }
+#scrollTop:active { transform: scale(0.93); }
+
+/* ─────────────────────────────────────────
+   Responsive — Tablet (≤ 768px)
+───────────────────────────────────────── */
+@media (max-width: 768px) {
+  body {
+    padding: 2rem 1.25rem;
+  }
+
+  h1 {
+    font-size: 1.5rem;
+  }
+
+  /* En tablet los botones ocupan todo el ancho disponible */
+  .controls {
+    flex-direction: column;
+    align-items: center;
+  }
+
+  .btn {
+    width: 100%;
+    max-width: 320px;
+  }
+
+  /* Las tarjetas pasan a una sola columna */
+  .grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* ─────────────────────────────────────────
+   Responsive — Mobile (≤ 480px)
+───────────────────────────────────────── */
+@media (max-width: 480px) {
+  body {
+    padding: 1.5rem 1rem;
+  }
+
+  h1 {
+    font-size: 1.25rem;
+  }
+
+  .btn {
+    padding: 12px 24px;
+    font-size: 15px;
+  }
+
+  /* Botón scroll-to-top más pequeño en mobile */
+  #scrollTop {
+    width: 38px;
+    height: 38px;
+    bottom: 1rem;
+    right: 1rem;
+  }
+}

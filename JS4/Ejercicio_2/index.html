@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <!-- Responsive-->
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Formulario POST</title>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@latest/tabler-icons.min.css">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <div class="page" id="appRoot">
+
+    <header>
+      <div>
+        <p class="eyebrow">Ejercicio 2 — JavaScript</p>
+        <h1>Formulario POST</h1>
+      </div>
+      <!-- Botón que alterna modo oscuro/claro; llama a toggleTheme() en main.js -->
+      <button class="theme-toggle" id="themeToggle" aria-label="Cambiar tema" onclick="toggleTheme()">
+        <i class="ti ti-sun" id="iconSun"></i>
+        <i class="ti ti-moon" id="iconMoon" style="display:none"></i>
+      </button>
+    </header>
+
+   <div class="layout">
+
+      <div class="card">
+        <div class="card-header">
+          <div class="card-icon">
+            <i class="ti ti-user-search"></i>
+          </div>
+          <span>Buscar usuario por ID</span>
+        </div>
+
+        <div class="hint-box">
+          <i class="ti ti-info-circle"></i>
+          Ingresá nombre y/o email. Se consultará la API de usuarios y se mostrará el ID que ya tiene asignado.
+        </div>
+
+        <div class="field">
+          <label for="nombre">Nombre</label>
+          <input type="text" id="nombre" placeholder="Ej: Leanne Graham" autocomplete="off" />
+          <span class="field-error" id="error-nombre"></span>
+        </div>
+
+        <div class="field">
+          <label for="email">Email</label>
+          <input type="email" id="email" placeholder="Ej: Sincere@april.biz" autocomplete="off" />
+          <span class="field-error" id="error-email"></span>
+        </div>
+
+        <div class="btn-row">
+          <button class="btn secondary" onclick="resetForm()">
+            <i class="ti ti-eraser"></i> Limpiar
+          </button>
+          <button class="btn primary" id="submitBtn" onclick="buscarUsuario()">
+            <i class="ti ti-search"></i> Buscar
+          </button>
+        </div>
+      </div>
+
+      <div class="card" id="responseCard">
+        <div class="card-header">
+          <div class="card-icon success-icon">
+            <i class="ti ti-id-badge-2"></i>
+          </div>
+          <span>Respuesta de la API</span>
+        </div>
+
+        <div id="responseEmpty" class="response-empty">
+          <i class="ti ti-table-off"></i>
+          <p>Acá aparecerá el ID del usuario</p>
+        </div>
+
+        <div id="responseBody" style="display:none">
+          <div id="statusBadge" class="status-badge badge-found">
+            <i class="ti ti-check"></i>
+            <span>Usuario encontrado</span>
+          </div>
+          <div class="response-row">
+            <span class="response-label">ID asignado</span>
+            <span class="response-value"><span class="id-pill" id="resId">—</span></span>
+          </div>
+          <div class="response-row">
+            <span class="response-label">Nombre</span>
+            <span class="response-value" id="resName">—</span>
+          </div>
+          <div class="response-row">
+            <span class="response-label">Email</span>
+            <span class="response-value" id="resEmail">—</span>
+          </div>
+          <div class="response-row">
+            <span class="response-label">Username</span>
+            <span class="response-value" id="resUsername">—</span>
+          </div>
+          <div class="response-row">
+            <span class="response-label">Método</span>
+            <span class="response-value" id="resMethod">—</span>
+          </div>
+          <div class="json-block" id="jsonBlock"></div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <div class="toast" id="toast"></div>
+
+  <!-- scroll) -->
+  <button class="scroll-top-btn" id="scrollTopBtn" onclick="scrollToTop()" aria-label="Volver arriba">
+    <svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+      <path d="M18 15l-6-6-6 6"/>
+    </svg>
+  </button>
+
+  <script src="main.js"></script>
+</body>
+</html>
